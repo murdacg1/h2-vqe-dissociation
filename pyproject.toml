@@ -1,0 +1,41 @@
+[project]
+name = "h2-vqe-dissociation"
+version = "0.1.0"
+description = "H2 bond dissociation curve simulation comparing Classical RHF, Exact FCI, and Qiskit VQE."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "MIT" }
+authors = [
+    { name = "Garold Murdachaew", email = "g.murdachaew@gmail.com" }
+]
+dependencies = [
+    "matplotlib>=3.9.0",
+    "numpy>=1.26.0,<2.0",
+    "pyscf>=2.6.0",
+    "qiskit>=1.2.0",
+    "qiskit-algorithms>=0.3.1",
+    "qiskit-nature>=0.7.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+h2-curve = "h2_vqe_dissociation.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/h2_vqe_dissociation"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

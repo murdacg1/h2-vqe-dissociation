@@ -1,0 +1,27 @@
+# Python & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments & uv
+.venv/
+venv/
+ENV/
+.uv/
+
+# Build & distribution artifacts
+build/
+dist/
+*.egg-info/
+
+# Generated plots & outputs
+*.png
+*.pdf
+outputs/
+
+# IDEs & OS files
+.vscode/
+.idea/
+.DS_Store
