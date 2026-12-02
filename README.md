@@ -3,9 +3,9 @@
 A reproducible quantum chemistry package managed with [`uv`](https://astral.sh) that computes and plots the ground-state potential energy curve of molecular hydrogen (H₂) across bond dissociation using **Qiskit Nature**, **PySCF**, and **UCCSD-VQE**.
 
 ## Physics Overview
-* **Static Correlation:** As the H–H bond stretches past equilibrium (\(\approx 0.735\text{ \AA}\)), single-reference **Restricted Hartree–Fock (RHF)** fails due to ionic configuration contamination.
+* **Static Correlation:** As the H–H bond stretches past equilibrium ($\approx 0.735 \ \text{\AA}$), single-reference **Restricted Hartree–Fock (RHF)** fails due to ionic configuration contamination.
 * **2-Qubit Symmetry Tapering:** Using `ParityMapper` with particle-number conservation reduces the 4 spin-orbital (`sto-3g`) Hamiltonian to **2 qubits** and a single variational parameter.
-* **Exact Agreement:** The 1-parameter **UCCSD** ansatz captures the \(\sigma_g^2 \leftrightarrow \sigma_u^{*2}\) correlation and reproduces **Exact FCI** across the entire dissociation curve.
+* **Exact Agreement:** The 1-parameter **UCCSD** ansatz captures the $\sigma_g^2 \leftrightarrow \sigma_u^{*2}$ correlation and reproduces **Exact FCI** across the entire dissociation curve.
 
 ## Installation (with `uv`)
 
@@ -16,7 +16,7 @@ A reproducible quantum chemistry package managed with [`uv`](https://astral.sh) 
 
 2. **Clone the repository and sync dependencies:**
    ```bash
-   git clone https://github.com
+   git clone git@github.com:murdacg1/h2-vqe-dissociation.git
    cd h2-vqe-dissociation
    uv sync
    ```
@@ -24,7 +24,7 @@ A reproducible quantum chemistry package managed with [`uv`](https://astral.sh) 
 
 ## Usage
 
-Run the default simulation (20 points from \(0.4\text{ \AA}\) to \(3.0\text{ \AA}\) in `sto-3g`):
+Run the default simulation (20 points from $0.4 \ \text{\AA}$ to $3.0 \ \text{\AA}$ in `sto-3g`):
 ```bash
 uv run h2-curve
 ```
