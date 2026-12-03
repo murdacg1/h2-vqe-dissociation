@@ -1,0 +1,22 @@
+garmu@thinkpad:~/src/h2-vqe-dissociation$ uv run h2-curve --basis 6-31g* --points 10 --output h2_6-31gstar.png
+Isolated monomer reference: 2 * E(H) = -0.99646582 Ha (6-31G*)
+
+ R (A) |     RHF (Ha) |     VQE (Ha) |     FCI (Ha) |  dE_int (Ha) |  dE (kJ/mol) | dE (kcal/mol)
+-------------------------------------------------------------------------------------------------
+/home/garmu/src/h2-vqe-dissociation/.venv/lib/python3.12/site-packages/scipy/sparse/linalg/_dsolve/linsolve.py:606: SparseEfficiencyWarning: splu converted its input to CSC format
+  return splu(A).solve
+/home/garmu/src/h2-vqe-dissociation/.venv/lib/python3.12/site-packages/scipy/sparse/linalg/_matfuncs.py:707: SparseEfficiencyWarning: spsolve is more efficient when sparse b is in the CSC matrix format
+  return spsolve(Q, P)
+  0.40 |  -0.93300420 |  -0.95067865 |  -0.95067865 |   0.04578717 |      120.214 |        28.732
+  0.69 |  -1.12547009 |  -1.14926356 |  -1.14926356 |  -0.15279774 |     -401.170 |       -95.882
+  0.98 |  -1.09882124 |  -1.13006753 |  -1.13006784 |  -0.13360171 |     -350.771 |       -83.836
+  1.27 |  -1.04243886 |  -1.08549119 |  -1.08549208 |  -0.08902536 |     -233.736 |       -55.864
+  1.56 |  -0.98737769 |  -1.04809348 |  -1.04809371 |  -0.05162766 |     -135.548 |       -32.397
+  1.84 |  -0.93911943 |  -1.02306948 |  -1.02307005 |  -0.02660366 |      -69.848 |       -16.694
+  2.13 |  -0.89840838 |  -1.00890191 |  -1.00890218 |  -0.01243609 |      -32.651 |        -7.804
+  2.42 |  -0.86482599 |  -1.00192495 |  -1.00192506 |  -0.00545913 |      -14.333 |        -3.426
+  2.71 |  -0.83752168 |  -0.99879494 |  -0.99879504 |  -0.00232912 |       -6.115 |        -1.462
+  3.00 |  -0.81559177 |  -0.99745476 |  -0.99745483 |  -0.00098894 |       -2.596 |        -0.621
+
+Equilibrium well depth (VQE): -401.17 kJ/mol | -95.88 kcal/mol (-0.152798 Ha) at R = 0.689 A
+Saved plot to /home/garmu/src/h2-vqe-dissociation/h2_6-31gstar.png
