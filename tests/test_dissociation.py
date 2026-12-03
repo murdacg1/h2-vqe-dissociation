@@ -23,13 +23,13 @@ def test_equilibrium_energy_and_well_depth():
 
 
 def test_dissociation_interaction_energy_vanishes():
-    """Verify VQE interaction energy approaches 0 at 3.0 A while RHF fails."""
-    distances = np.array([3.0])
+    """Verify VQE interaction energy approaches 0 at 5.0 A while RHF fails."""
+    distances = np.array([5.0])
     rhf, vqe, exact, interaction = compute_dissociation_curve(distances, basis="sto-3g")
 
-    assert interaction["vqe_kjmol"][0] == pytest.approx(0.0, abs=0.5)
-    assert interaction["vqe_kcalmol"][0] == pytest.approx(0.0, abs=0.15)
-    assert interaction["rhf_kjmol"][0] > 400.0
+    assert interaction["vqe_kjmol"][0] == pytest.approx(0.0, abs=0.1)
+    assert interaction["vqe_kcalmol"][0] == pytest.approx(0.0, abs=0.05)
+    assert interaction["rhf_kjmol"][0] > 500.0
 
 
 @pytest.mark.parametrize("units", ["kjmol", "kcalmol"])
