@@ -80,7 +80,9 @@ def compute_dissociation_curve(distances: np.ndarray, basis: str = "sto-3g"):
 
         vqe = VQE(estimator, ansatz, optimizer, initial_point=[0.0] * ansatz.num_parameters)
         vqe_e = float(problem.interpret(vqe.compute_minimum_eigenvalue(qubit_op)).total_energies[0])
-        exact_e = float(problem.interpret(exact_solver.compute_minimum_eigenvalue(qubit_op)).total_energies[0])
+        exact_e = float(
+            problem.interpret(exact_solver.compute_minimum_eigenvalue(qubit_op)).total_energies[0]
+        )
 
         de_ha = vqe_e - e_separated
         de_kj = de_ha * HARTREE_TO_KJMOL
@@ -143,9 +145,13 @@ def plot_curve(
 
     # Panel 1: Total Energy (Hartree)
     ax1.plot(distances, rhf_energies, "--", color="#d95f02", linewidth=2, label="Classical RHF")
-    ax1.plot(distances, exact_energies, "-", color="#1b9e77", linewidth=2.5, label=f"Exact FCI ({basis.upper()})")
+    ax1.plot(
+        distances, exact_energies, "-", color="#1b9e77", linewidth=2.5, label=f"Exact FCI ({basis.upper()})"
+    )
     ax1.plot(distances, vqe_energies, "o", color="#7570b3", markersize=5.5, label="Qiskit VQE (UCCSD)")
-    ax1.axhline(2.0 * interaction["e_monomer_ha"], color="black", linestyle=":", alpha=0.6, label="2 × E(H) Limit")
+    ax1.axhline(
+        2.0 * interaction["e_monomer_ha"], color="black", linestyle=":", alpha=0.6, label="2 × E(H) Limit"
+    )
 
     min_idx = int(np.argmin(exact_energies))
     ax1.axvline(distances[min_idx], color="gray", linestyle=":", alpha=0.6)
@@ -185,8 +191,12 @@ def plot_curve(
 
 def main():
     parser = argparse.ArgumentParser(description="Compute and plot H2 dissociation and interaction energies.")
-    parser.add_argument("--r-min", type=float, default=0.4, help="Minimum H-H distance in Angstroms (default: 0.4)")
-    parser.add_argument("--r-max", type=float, default=3.0, help="Maximum H-H distance in Angstroms (default: 3.0)")
+    parser.add_argument(
+        "--r-min", type=float, default=0.4, help="Minimum H-H distance in Angstroms (default: 0.4)"
+    )
+    parser.add_argument(
+        "--r-max", type=float, default=3.0, help="Maximum H-H distance in Angstroms (default: 3.0)"
+    )
     parser.add_argument("--points", type=int, default=20, help="Number of grid points (default: 20)")
     parser.add_argument("--basis", type=str, default="sto-3g", help="PySCF basis set (default: sto-3g)")
     parser.add_argument(
@@ -202,7 +212,9 @@ def main():
         default=Path("h2_dissociation_curve.png"),
         help="Output PNG path (default: h2_dissociation_curve.png)",
     )
-    parser.add_argument("--no-show", action="store_true", help="Save figure without opening an interactive window")
+    parser.add_argument(
+        "--no-show", action="store_true", help="Save figure without opening an interactive window"
+    )
     args = parser.parse_args()
 
     distances = np.linspace(args.r_min, args.r_max, args.points)

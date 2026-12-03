@@ -1,0 +1,31 @@
+garmu@thinkpad:~/src/h2-vqe-dissociation$ uv run python -c '
+from qiskit_nature.second_q.circuit.library import HartreeFock, UCCSD
+from qiskit_nature.second_q.drivers import PySCFDriver
+from qiskit_nature.second_q.mappers import ParityMapper
+from qiskit_nature.units import DistanceUnit
+
+problem = PySCFDriver(atom="H 0 0 0; H 0 0 0.735", basis="sto-3g", unit=DistanceUnit.ANGSTROM).run()
+mapper = ParityMapper(num_particles=problem.num_particles)
+qubit_op = mapper.map(problem.hamiltonian.second_q_op())
+
+hf = HartreeFock(problem.num_spatial_orbitals, problem.num_particles, mapper)
+uccsd = UCCSD(problem.num_spatial_orbitals, problem.num_particles, mapper, initial_state=hf)
+
+print("=== 2-Qubit Pauli Hamiltonian ===")
+print(qubit_op)
+print("\n=== Decomposed Quantum Circuit ===")
+print(uccsd.decompose(reps=3).draw("text"))
+'
+[1]+  Done                    display *png
+=== 2-Qubit Pauli Hamiltonian ===
+SparsePauliOp(['II', 'IZ', 'ZI', 'ZZ', 'XX'],
+              coeffs=[-1.05237325+0.j,  0.39793742+0.j, -0.39793742+0.j, -0.0112801 +0.j,
+  0.1809312 +0.j])
+
+=== Decomposed Quantum Circuit ===
+global phase: π/4 + 0.49999999999999983*t[2] + 7π/4 + π/4 - 0.49999999999999983*t[2] + 7π/4
+         ┌──────────┐    ┌───────────────┐┌─────┐┌───┐┌─────┐┌───┐┌───────────────────────────────┐┌───┐    ┌───┐      ┌───┐ ┌───┐┌────────────┐┌───┐┌────────────────────────────┐┌───┐┌────────────┐          
+q_0: ────┤ U(π,0,π) ├────┤ R(2*t[0],π/2) ├┤ Sdg ├┤ H ├┤ Sdg ├┤ X ├┤ P((-0.9999999999999997)*t[2]) ├┤ X ├────┤ S ├──────┤ H ├─┤ S ├┤ U(π/2,0,π) ├┤ X ├┤ P(0.9999999999999997*t[2]) ├┤ X ├┤ U(π/2,0,π) ├──────────
+     ┌───┴──────────┴───┐└─┬────────────┬┘└─────┘└───┘└─────┘└─┬─┘└───────────────────────────────┘└─┬─┘┌───┴───┴────┐┌┴───┴┐├───┤└──┬─────┬───┘└─┬─┘└────────────────────────────┘└─┬─┘└───┬───┬────┘┌───┐┌───┐
+q_1: ┤ R((-2)*t[1],π/2) ├──┤ U(π/2,0,π) ├──────────────────────■─────────────────────────────────────■──┤ U(π/2,0,π) ├┤ Sdg ├┤ H ├───┤ Sdg ├──────■──────────────────────────────────■──────┤ S ├─────┤ H ├┤ S ├
+     └──────────────────┘  └────────────┘                                                               └────────────┘└─────┘└───┘   └─────┘                                                └───┘     └───┘└───┘
